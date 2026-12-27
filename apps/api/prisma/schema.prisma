@@ -1,0 +1,58 @@
+// Freelancer 1 --- M Client 1 --- M Note
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// A client can only have one of these three values.
+enum ClientStatus {
+  LEAD
+  ACTIVE
+  DONE
+}
+
+model Freelancer {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique // they sign in with it, so no two can be the same
+  createdAt DateTime @default(now())
+
+  clients Client[] // not a column: Prisma's way to say "has many clients"
+}
+
+model Client {
+  id        Int          @id @default(autoincrement())
+  name      String
+  email     String? // the "?" means it can be empty
+  company   String?
+  status    ClientStatus @default(LEAD)
+  createdAt DateTime     @default(now())
+
+  // The name tag: who owns this client.
+  freelancerId Int
+  // Restrict: a freelancer who still has clients can't be deleted by accident.
+  freelancer   Freelancer @relation(fields: [freelancerId], references: [id], onDelete: Restrict)
+
+  notes Note[]
+
+  // Makes "my clients, newest first" fast.
+  @@index([freelancerId, createdAt])
+}
+
+model Note {
+  id        Int      @id @default(autoincrement())
+  text      String
+  createdAt DateTime @default(now())
+
+  clientId Int
+  // Cascade: when a client is deleted, their notes are deleted too.
+  client   Client @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  @@index([clientId])
+}

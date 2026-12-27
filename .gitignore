@@ -1,0 +1,13 @@
+# Secrets: never in Git
+.env
+.env.*
+!.env.example
+
+# Installed or generated: every computer makes its own
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+src/generated/
+
+.DS_Store

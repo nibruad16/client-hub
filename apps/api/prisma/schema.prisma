@@ -1,9 +1,10 @@
 // Freelancer 1 --- M Client 1 --- M Note
 
 generator client {
-  provider     = "prisma-client"
-  output       = "../src/generated/prisma"
-  moduleFormat = "cjs"
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "cjs"
+  importFileExtension = "" // so Jest can read the generated files
 }
 
 datasource db {
@@ -30,6 +31,7 @@ model Client {
   id        Int          @id @default(autoincrement())
   name      String
   email     String? // the "?" means it can be empty
+  phone     String? // text, because a number would lose the first 0 or the +
   company   String?
   status    ClientStatus @default(LEAD)
   createdAt DateTime     @default(now())

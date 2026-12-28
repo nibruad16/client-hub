@@ -1,6 +1,6 @@
 # Stair 2: how the database works
 
-Claude wrote this code. It becomes yours when you can explain it and write it again.
+You know this stair when you can explain every part in your own words.
 
 ## 1. Read the files in this order
 
@@ -26,7 +26,7 @@ Claude wrote this code. It becomes yours when you can explain it and write it ag
 
 `clients Client[]` is **not a column**. It only lets you write `freelancer.clients` in code.
 
-## 3. Two choices Claude made. Do you agree?
+## 3. Two design choices
 
 - **A freelancer who still has clients can't be deleted** (`onDelete: Restrict`), so nobody loses all their clients by accident.
 - **There is an index on `freelancerId` + `createdAt`**, because the app will ask "my clients, newest first" all the time.

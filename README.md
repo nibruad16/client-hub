@@ -7,6 +7,9 @@ A small app where freelancers keep their clients and their notes about each clie
 ```
 Client Hub/
 ├─ apps/
+│  ├─ web/                  the website (Next.js)
+│  │  ├─ app/clients/       the clients page, its screens and the form
+│  │  └─ lib/api.ts         the one place that calls the API
 │  └─ api/                  the backend (NestJS)
 │     ├─ prisma/
 │     │  ├─ schema.prisma   the tables: START HERE
@@ -16,11 +19,16 @@ Client Hub/
 │     │  └─ db.ts           the connection seed.ts and check.ts use
 │     ├─ prisma7.config.ts  Prisma settings
 │     ├─ .env.example       shows which secrets are needed
-│     └─ src/               the API code (stair 3)
+│     └─ src/
+│        ├─ main.ts         starts the API
+│        ├─ app.module.ts   lists every part of the app
+│        ├─ prisma/         the one door to the database
+│        ├─ health/         GET /health: is the API alive?
+│        ├─ clients/        GET and POST /clients
+│        ├─ owner/          decides who "me" is (no login yet)
+│        └─ common/         the guard that checks incoming data
 └─ docs/                    study notes
 ```
-
-The website will live in `apps/web` (stair 4).
 
 ## Start the database
 
@@ -35,4 +43,30 @@ npm run db:check
 npx prisma studio
 ```
 
-Study notes: [docs/stair-2-database.md](docs/stair-2-database.md)
+## Start the API
+
+Inside `apps/api`:
+
+```
+npm run start:dev
+```
+
+Then open http://localhost:3001/health
+
+## Start the website
+
+In a second terminal, inside `apps/web`:
+
+```
+npm install
+npm run dev
+```
+
+Then open http://localhost:3000/clients
+
+## Study notes
+
+- [Why we built it this way](docs/decisions.md)
+- [Stair 2: the database](docs/stair-2-database.md)
+- [Stair 3: the backend](docs/stair-3-backend.md)
+- [Stairs 4 and 5: the clients page](docs/stairs-4-5-clients.md)

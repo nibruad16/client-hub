@@ -1,0 +1,19 @@
+# Tells Render how to build and start our API. No secrets in this file.
+services:
+  - type: web
+    name: client-hub-api
+    runtime: node
+    plan: free # sleeps after 15 quiet minutes, then needs about 1 minute to wake up
+    region: frankfurt # the same city as our Neon database
+    rootDir: apps/api
+    # 1. install  2. typed database code  3. new migrations (never deletes data)  4. build
+    buildCommand: npm ci --include=dev && npx prisma generate && npx prisma migrate deploy && npm run build
+    startCommand: npm run start:prod
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      # sync: false means Render asks for the value. Type it there, never here.
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false

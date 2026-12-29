@@ -1,5 +1,5 @@
 import { Controller, Get } from '@nestjs/common';
-import { HealthService } from './health.service';
+import { HealthService } from './health.service.js';
 
 // The waiter: takes the request and gives back the answer. No logic here.
 @Controller('health')

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { ClientStatus } from '../generated/prisma/enums';
+import { ClientStatus } from '../generated/prisma/enums.js';
 
 // The rules for a new client. One schema gives us the check AND the type.
 // strictObject refuses unknown fields, so nobody can send a "freelancerId".

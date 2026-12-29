@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { PrismaService } from '../prisma/prisma.service';
+import { PrismaService } from '../prisma/prisma.service.js';
 
 // NO LOGIN YET: everybody who opens the app is this demo freelancer.
 // This is the ONLY place that decides who "me" is. In stair 7, the login

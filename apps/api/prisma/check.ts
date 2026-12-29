@@ -1,7 +1,7 @@
 // Proves the design works. Run it after the seed: npm run db:check
 // It changes nothing: the delete test is undone at the end.
-import { Prisma } from '../src/generated/prisma/client';
-import { prisma } from './db';
+import { Prisma } from '../src/generated/prisma/client.js';
+import { prisma } from './db.js';
 
 function report(ok: boolean, text: string) {
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${text}`);

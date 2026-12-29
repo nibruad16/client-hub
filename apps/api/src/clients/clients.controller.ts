@@ -1,10 +1,10 @@
 import { Body, Controller, Get, Post } from '@nestjs/common';
-import { ZodValidationPipe } from '../common/zod-validation.pipe';
-import { ClientsService } from './clients.service';
+import { ZodValidationPipe } from '../common/zod-validation.pipe.js';
+import { ClientsService } from './clients.service.js';
 import {
   createClientSchema,
   type CreateClientInput,
-} from './create-client.schema';
+} from './create-client.schema.js';
 
 @Controller('clients')
 export class ClientsController {

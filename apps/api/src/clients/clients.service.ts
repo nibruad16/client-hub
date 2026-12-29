@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
-import { CurrentOwnerService } from '../owner/current-owner.service';
-import { PrismaService } from '../prisma/prisma.service';
-import type { CreateClientInput } from './create-client.schema';
+import { CurrentOwnerService } from '../owner/current-owner.service.js';
+import { PrismaService } from '../prisma/prisma.service.js';
+import type { CreateClientInput } from './create-client.schema.js';
 
 const MAX_CLIENTS = 20;
 

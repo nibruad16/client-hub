@@ -89,3 +89,7 @@ and when we would change it. No choice is perfect. A good developer knows the pr
   user will not notice a big difference.
 - **We would change it if:** we need long jobs, like an agent that works for 20 minutes. The API is
   a separate program, so we can move it without changing the website's code.
+- **What we learned:** the first deploy built fine but crashed when it started. NestJS 12 only comes
+  as modern modules (ESM). Our API used the older style (CommonJS), and Vercel turns off the Node
+  feature that lets the old style load the new one. So we moved the API to ESM. That is why our
+  imports end in `.js`.

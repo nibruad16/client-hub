@@ -1,5 +1,5 @@
 // Adds invented example data. Run it with: npx prisma db seed
-import { prisma } from './db';
+import { prisma } from './db.js';
 
 const freelancers = [
   {

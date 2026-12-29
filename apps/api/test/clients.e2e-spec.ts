@@ -1,17 +1,18 @@
+import { jest } from '@jest/globals';
 import { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
-import { App } from 'supertest/types';
-import { AppModule } from './../src/app.module';
-import { PrismaService } from './../src/prisma/prisma.service';
+import { App } from 'supertest/types.js';
+import { AppModule } from '../src/app.module.js';
+import { PrismaService } from '../src/prisma/prisma.service.js';
 
 // Sends real requests to the app, but with a fake database.
 describe('/clients (e2e)', () => {
   const SARA_ID = 7;
   let app: INestApplication<App>;
   const db = {
-    freelancer: { findUniqueOrThrow: jest.fn() },
-    client: { findMany: jest.fn(), create: jest.fn() },
+    freelancer: { findUniqueOrThrow: jest.fn<() => Promise<unknown>>() },
+    client: { findMany: jest.fn<() => Promise<unknown>>(), create: jest.fn<() => Promise<unknown>>() },
   };
 
   beforeEach(async () => {

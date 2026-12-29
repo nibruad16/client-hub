@@ -1,14 +1,15 @@
+import { jest } from '@jest/globals';
 import { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
-import { App } from 'supertest/types';
-import { AppModule } from './../src/app.module';
-import { PrismaService } from './../src/prisma/prisma.service';
+import { App } from 'supertest/types.js';
+import { AppModule } from '../src/app.module.js';
+import { PrismaService } from '../src/prisma/prisma.service.js';
 
 // Sends real requests to the app, but with a fake database.
 describe('GET /health (e2e)', () => {
   let app: INestApplication<App>;
-  const queryRaw = jest.fn();
+  const queryRaw = jest.fn<() => Promise<unknown>>();
 
   beforeEach(async () => {
     const testModule = await Test.createTestingModule({ imports: [AppModule] })

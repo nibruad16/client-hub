@@ -28,8 +28,8 @@ function apiUrl(path: string) {
   return `${base ?? "http://localhost:3001"}${path}`;
 }
 
-// The free API sleeps when nobody uses it and needs about a minute to wake up.
-const TIMEOUT_MS = 75_000;
+// The first request after a quiet time is slow: the API and the database wake up.
+const TIMEOUT_MS = 30_000;
 
 export async function getClients(): Promise<Client[]> {
   const response = await fetch(apiUrl("/clients"), {

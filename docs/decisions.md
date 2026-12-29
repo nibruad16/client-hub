@@ -75,3 +75,17 @@ and when we would change it. No choice is perfect. A good developer knows the pr
   extra for comfort, never a replacement for the check in the API.
 - **We would change it if:** the form got long. Then we would add quick checks in the form and keep
   the ones in the API.
+
+## 7. The website and the API both on Vercel
+
+- **Problem:** the app must run on a computer that is always online, for free, without a bank card.
+- **Options:** Render for the API and Vercel for the website, both on Vercel, or our own server.
+- **Our choice:** both on Vercel, as two projects from the same repository. We planned Render first,
+  but it asked for a card even for the free plan. Vercel can run NestJS, and it has a region in
+  Frankfurt, next to our database.
+- **What we give up:** on Vercel the API runs as a function, not as a program that is always on.
+  The first request after a quiet time is slower, and one request can take 5 minutes at most.
+- **Honestly:** a program like NestJS feels more at home on Render. For an app this small, the
+  user will not notice a big difference.
+- **We would change it if:** we need long jobs, like an agent that works for 20 minutes. The API is
+  a separate program, so we can move it without changing the website's code.

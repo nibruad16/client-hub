@@ -4,7 +4,7 @@ export default function Loading() {
     <div role="status">
       <h1 className="text-3xl font-semibold tracking-tight">My clients</h1>
       <p className="mt-1 mb-5 text-muted">
-        Getting your clients… The first visit can take a minute.
+        Getting your clients… The first visit can take a few seconds.
       </p>
       <div
         aria-hidden

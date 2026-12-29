@@ -64,6 +64,18 @@ npm run dev
 
 Then open http://localhost:3000/clients
 
+## Put it online
+
+Two Vercel projects from this repository. Both run in Frankfurt (see each `vercel.json`).
+
+| Project | Root directory | Setting it needs |
+|---|---|---|
+| API | `apps/api` | `DATABASE_URL`: the pooled Neon address |
+| Website | `apps/web` | `API_URL`: the address of the live API |
+
+Each push to `main` puts the new version online. If a push has a new migration, first run
+`npx prisma migrate deploy` inside `apps/api`.
+
 ## Study notes
 
 - [Why we built it this way](docs/decisions.md)
